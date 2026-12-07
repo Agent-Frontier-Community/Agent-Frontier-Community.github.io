@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import CounterpointList from '../../components/CounterpointList.astro';
+import { getCounterpoints } from '../../lib';
+import { sections } from '../../site';
+
+const S = sections.counterpoints;
+const { all, upcoming, past } = await getCounterpoints();
+---
+<Base title={`${S.zh} · ${S.en}`} description={`知行 · AgentFrontier 的「${S.zh}」：${S.desc}`}>
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{S.zh}<small>{S.en}</small></h1>
+      <p>{S.desc}</p>
+    </header>
+    <div class="page-body">
+      {all.length === 0 && <p class="card empty">首期{S.zh}正在筹备中。</p>}
+      {upcoming.length > 0 && (
+        <h2>即将开始</h2>
+        <CounterpointList items={upcoming} />
+      )}
+      {past.length > 0 && (
+        <h2>往期</h2>
+        <CounterpointList items={past} />
+      )}
+    </div>
+  </div>
+</Base>

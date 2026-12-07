@@ -5,8 +5,8 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '../styles/global.css';
-import { site, channels } from '../site';
-import { getTalks, getPosts } from '../lib';
+import { site, channels, sections } from '../site';
+import { getTalks, getPosts, getCounterpoints } from '../lib';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
@@ -17,9 +17,11 @@ const canonical = new URL(path, Astro.site);
 // 导航只列出已经有内容的栏目。
 const hasTalks = (await getTalks()).all.length > 0;
 const hasPosts = (await getPosts()).length > 0;
+const hasCounterpoints = (await getCounterpoints()).all.length > 0;
 const nav = [
-  hasTalks && { href: '/talks/', label: 'Talks' },
-  hasPosts && { href: '/blog/', label: 'Blog' },
+  hasTalks && { href: sections.talks.href, label: sections.talks.zh },
+  hasPosts && { href: sections.blog.href, label: sections.blog.zh },
+  hasCounterpoints && { href: sections.counterpoints.href, label: sections.counterpoints.zh },
 ].filter(Boolean) as { href: string; label: string }[];
 ---
 <!doctype html>

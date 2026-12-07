@@ -2,17 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib';
+import { sections } from '../../site';
+
+const S = sections.blog;
 
 const posts = await getPosts();
 ---
-<Base title="Blog" description="知行 · AgentFrontier 的 Blog：一个分享 Agent 观点的开放平台。">
+<Base title={`${S.zh} · ${S.en}`} description={`知行 · AgentFrontier 的「${S.zh}」：一个分享 Agent 观点的开放平台。`}>
   <div class="wrap">
     <header class="page-head">
-      <h1>Blog</h1>
-      <p>一个开放的平台，分享大家对 Agent 的观点。</p>
+      <h1>{S.zh}<small>{S.en}</small></h1>
+      <p>{S.desc}</p>
     </header>
     <div class="page-body">
-      {posts.length === 0 ? <p class="card empty">第一篇文章正在准备中。</p> : <PostList posts={posts} />}
+      {posts.length === 0 ? <p class="card empty">第一篇{S.zh}正在准备中。</p> : <PostList posts={posts} />}
     </div>
   </div>
 </Base>

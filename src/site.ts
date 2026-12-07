@@ -5,9 +5,25 @@ export const site = {
   en: 'AgentFrontier',
   title: '知行 · AgentFrontier',
   description:
-    '知行 · AgentFrontier 是一个关注 AI Agent 的开放学术社区，定期举办 Talks，并以 Blog 为平台分享大家的观点。',
+    '知行 · AgentFrontier 是一个关注 AI Agent 的开放学术社区：以「说文」讲论文，以「笔谈」写观点，以「争鸣」让不同路线当面讨论。',
   github: 'https://github.com/Agent-Frontier-Community',
 };
+
+// 三个栏目：中文名、英文名、地址与一句话介绍。改名只需要改这里。
+export const sections = {
+  talks: {
+    zh: '说文', en: 'Talks', href: '/talks/', tag: '论文报告',
+    desc: '定期邀请研究者与工程师，讲一讲他们在 Agent 方向的最新工作。',
+  },
+  blog: {
+    zh: '笔谈', en: 'Blog', href: '/blog/', tag: '观点文章',
+    desc: '一个开放的平台，写下大家对 Agent 的观点。',
+  },
+  counterpoints: {
+    zh: '争鸣', en: 'Counterpoints', href: '/counterpoints/', tag: '路线对谈',
+    desc: '请来走不同路线的人，围绕同一个问题当面讨论，把各自的观点摆出来。',
+  },
+} as const;
 
 // 首页展示的方向。顺序即展示顺序。
 export const topics = [

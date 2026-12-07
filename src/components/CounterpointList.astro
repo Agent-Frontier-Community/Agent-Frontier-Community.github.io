@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate, epNo } from '../site';
+
+interface Props { items: CollectionEntry<'counterpoints'>[] }
+const { items } = Astro.props;
+---
+<ol class="list card">
+  {items.map((c) => (
+    <li>
+      <a href={`/counterpoints/${c.id}/`}>
+        <div class="d">{fmtDate(c.data.date)}<br />{epNo(c.data.no)}</div>
+        <div>
+          <div class="t">{c.data.title}</div>
+          <div class="s">{c.data.sides.map((s) => s.people.join('、')).filter(Boolean).join(' × ')}</div>
+          {(c.data.topics.length > 0 || c.data.video) && (
+            <ul class="chips">
+              {c.data.topics.map((x) => <li class="chip sm">{x}</li>)}
+              {c.data.video && <li class="chip sm">回放</li>}
+            </ul>
+          )}
+        </div>
+      </a>
+    </li>
+  ))}
+</ol>

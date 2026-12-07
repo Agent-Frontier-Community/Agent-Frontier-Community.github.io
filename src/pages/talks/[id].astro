@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { fmtDate, fmtTime, fmtWeekday, epNo } from '../../site';
+import { sections, fmtDate, fmtTime, fmtWeekday, epNo } from '../../site';
 
 export async function getStaticPaths() {
   const talks = await getCollection('talks');
@@ -23,7 +23,7 @@ const links = [
 <Base title={d.title} description={d.summary}>
   <div class="wrap">
     <header class="article-head">
-      <a class="back" href="/talks/">← Talks</a>
+      <a class="back" href={sections.talks.href}>← {sections.talks.zh}</a>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
       <dl class="facts">

@@ -36,4 +36,24 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { talks, blog };
+const counterpoints = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!**/_*.md'], base: './src/content/counterpoints' }),
+  schema: z.object({
+    no: z.number(),
+    title: z.string(), // 争论的问题
+    summary: z.string(),
+    // 各方立场：至少两方，每方一句话的立场和参与者。
+    sides: z
+      .array(z.object({ stance: z.string(), people: z.array(z.string()).default([]) }))
+      .min(2),
+    host: z.string().optional(),
+    date: z.coerce.date(),
+    duration: z.number().default(90),
+    topics: z.array(z.string()).default([]),
+    register: z.string().url().optional(),
+    live: z.string().url().optional(),
+    video: z.string().url().optional(),
+  }),
+});
+
+export const collections = { talks, blog, counterpoints };

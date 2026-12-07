@@ -2,17 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import TalkList from '../../components/TalkList.astro';
 import { getTalks } from '../../lib';
+import { sections } from '../../site';
+
+const S = sections.talks;
 
 const { all, upcoming, past } = await getTalks();
 ---
-<Base title="Talks" description="知行 · AgentFrontier 的全部 Talks：即将开始的报告与往期回放。">
+<Base title={`${S.zh} · ${S.en}`} description={`知行 · AgentFrontier 的「${S.zh}」：即将开始的论文报告与往期回放。`}>
   <div class="wrap">
     <header class="page-head">
-      <h1>Talks</h1>
-      <p>定期邀请研究者与工程师，分享他们在 Agent 方向的最新工作。</p>
+      <h1>{S.zh}<small>{S.en}</small></h1>
+      <p>{S.desc}</p>
     </header>
     <div class="page-body">
-      {all.length === 0 && <p class="card empty">首期 Talk 正在筹备中。</p>}
+      {all.length === 0 && <p class="card empty">首期{S.zh}正在筹备中。</p>}
       {upcoming.length > 0 && (
         <h2>即将开始</h2>
         <TalkList talks={upcoming} />
