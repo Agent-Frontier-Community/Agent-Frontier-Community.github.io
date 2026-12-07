@@ -1,0 +1,72 @@
+---
+import '@fontsource/noto-serif-sc/chinese-simplified-500.css';
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '../styles/global.css';
+import { site, channels } from '../site';
+import { getTalks, getPosts } from '../lib';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · AI Agent 学术社区`;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+
+// 导航只列出已经有内容的栏目。
+const hasTalks = (await getTalks()).all.length > 0;
+const hasPosts = (await getPosts()).length > 0;
+const nav = [
+  hasTalks && { href: '/talks/', label: 'Talks' },
+  hasPosts && { href: '/blog/', label: 'Blog' },
+].filter(Boolean) as { href: string; label: string }[];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#fbfaf7" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href="/" aria-label={`${site.title} 首页`}>
+          <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
+          <span>{site.zh}</span>
+          <span>{site.en}</span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          {channels.filter((c) => c.name === 'GitHub').map((c) => <a href={c.href}>GitHub</a>)}
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <span>© {new Date().getFullYear()} {site.zh} · {site.en}</span>
+        <nav aria-label="社区链接">
+          {channels.map((c) => <a href={c.href}>{c.name}</a>)}
+          {hasPosts && <a href="/rss.xml">RSS</a>}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDate } from '../../site';
+import { getPosts } from '../../lib';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+---
+<Base title={d.title} description={d.description}>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="back" href="/blog/">← Blog</a>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.description}</p>
+      <dl class="facts">
+        {d.authors.length > 0 && <div><dt>作者</dt><dd>{d.authors.join('、')}</dd></div>}
+        <div><dt>日期</dt><dd>{fmtDate(d.date)}</dd></div>
+      </dl>
+      {d.tags.length > 0 && <ul class="chips">{d.tags.map((t) => <li class="chip sm">{t}</li>)}</ul>}
+    </header>
+    <article class="prose"><Content /></article>
+  </div>
+</Base>

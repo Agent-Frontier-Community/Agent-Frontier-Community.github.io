@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { fmtDate, fmtTime, fmtWeekday, epNo } from '../../site';
+
+export async function getStaticPaths() {
+  const talks = await getCollection('talks');
+  return talks.map((talk) => ({ params: { id: talk.id }, props: { talk } }));
+}
+
+const { talk } = Astro.props;
+const d = talk.data;
+const { Content } = await render(talk);
+const ended = d.date.getTime() + d.duration * 60_000 < Date.now();
+const links = [
+  !ended && d.register && { label: '报名参加', href: d.register },
+  !ended && d.live && { label: '直播间', href: d.live },
+  d.video && { label: '观看回放', href: d.video },
+  d.slides && { label: 'Slides', href: d.slides },
+  d.paper && { label: '论文', href: d.paper },
+].filter(Boolean) as { label: string; href: string }[];
+---
+<Base title={d.title} description={d.summary}>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="back" href="/talks/">← Talks</a>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <dl class="facts">
+        <div>
+          <dt>讲者</dt>
+          <dd>
+            {d.speakerUrl ? <a href={d.speakerUrl}>{d.speaker}</a> : d.speaker}
+            {d.affiliation && `，${d.affiliation}`}
+          </dd>
+        </div>
+        <div><dt>时间</dt><dd>{fmtDate(d.date)} {fmtWeekday(d.date)} {fmtTime(d.date)}（北京时间）</dd></div>
+        {d.host && <div><dt>主持</dt><dd>{d.host}</dd></div>}
+        <div><dt>期数</dt><dd>{epNo(d.no)}</dd></div>
+      </dl>
+      {d.topics.length > 0 && <ul class="chips">{d.topics.map((t) => <li class="chip sm">{t}</li>)}</ul>}
+      {links.length > 0 && (
+        <div class="btns">
+          {links.map((l, i) => <a class:list={['btn', { dark: i === 0 }]} href={l.href}>{l.label}</a>)}
+        </div>
+      )}
+    </header>
+    <article class="prose"><Content /></article>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate, epNo } from '../site';
+
+interface Props { talks: CollectionEntry<'talks'>[] }
+const { talks } = Astro.props;
+---
+<ol class="list card">
+  {talks.map((t) => (
+    <li>
+      <a href={`/talks/${t.id}/`}>
+        <div class="d">{fmtDate(t.data.date)}<br />{epNo(t.data.no)}</div>
+        <div>
+          <div class="t">{t.data.title}</div>
+          <div class="s">{t.data.speaker}{t.data.affiliation && ` · ${t.data.affiliation}`}</div>
+          {(t.data.topics.length > 0 || t.data.video || t.data.slides) && (
+            <ul class="chips">
+              {t.data.topics.map((x) => <li class="chip sm">{x}</li>)}
+              {t.data.video && <li class="chip sm">回放</li>}
+              {t.data.slides && <li class="chip sm">Slides</li>}
+            </ul>
+          )}
+        </div>
+      </a>
+    </li>
+  ))}
+</ol>

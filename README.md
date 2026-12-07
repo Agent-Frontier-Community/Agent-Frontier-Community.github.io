@@ -1,0 +1,34 @@
+# 知行 · AgentFrontier
+
+关注 AI Agent 的开放学术社区网站。Astro 静态站，部署在 GitHub Pages。
+
+## 本地开发
+
+```bash
+npm install
+```
+
+```bash
+npm run dev
+```
+
+## 日常更新
+
+| 要做的事 | 改哪里 |
+| --- | --- |
+| 新增一期 Talk | 复制 `src/content/talks/_template.md` 并改名 |
+| Talk 结束后补回放 | 在该期文件头部填 `video` / `slides` / `paper` 链接 |
+| 发一篇文章 | 复制 `src/content/blog/_template.md` 并改名，文件名即 URL |
+| 关注方向、社区入口 | `src/site.ts` |
+| 颜色、字体 | `src/styles/global.css` 顶部的变量 |
+
+网站只展示已经有的内容：
+
+- 没有 Talk 或文章时，导航里不出现对应栏目，首页显示“我们做什么”的简介。
+- 加入第一期 Talk 或第一篇文章后，首页自动换成“下一场 Talk / 往期 Talks / 最新文章”。
+- `src/site.ts` 里的社区入口只有填了链接的才会显示。
+- Talk 属于“即将开始”还是“往期”由 `date` 自动判断。
+
+## 部署
+
+推送到 `main` 后由 `.github/workflows/deploy.yml` 自动构建发布。首次使用需要在仓库 Settings → Pages 中把 Source 设为 **GitHub Actions**。

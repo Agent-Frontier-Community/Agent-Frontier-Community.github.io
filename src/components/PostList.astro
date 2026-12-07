@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { fmtDate } from '../site';
+
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+<ol class="list card">
+  {posts.map((p) => (
+    <li>
+      <a href={`/blog/${p.id}/`}>
+        <div class="d">{fmtDate(p.data.date)}</div>
+        <div>
+          <div class="t">{p.data.title}</div>
+          <div class="s">{p.data.description}</div>
+          {p.data.authors.length > 0 && <div class="s">{p.data.authors.join('、')}</div>}
+        </div>
+      </a>
+    </li>
+  ))}
+</ol>

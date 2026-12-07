@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import TalkList from '../components/TalkList.astro';
+import PostList from '../components/PostList.astro';
+import { site, topics, channels, fmtDate, fmtTime, fmtWeekday, epNo } from '../site';
+import { getTalks, getPosts } from '../lib';
+
+const { all, upcoming, past } = await getTalks();
+const next = upcoming[0];
+const recent = past.slice(0, 4);
+const posts = (await getPosts()).slice(0, 4);
+---
+<Base>
+  <section class="hero">
+    <div class="wrap">
+      <img class="hero-mark" src="/logo.svg" alt="" width="76" height="76" />
+      <h1>{site.zh}</h1>
+      <p class="en">{site.en}</p>
+      <p class="lede">一个关注 AI Agent 的开放学术社区。<br />定期举办 Talks，并以 Blog 为平台分享大家的观点。</p>
+      <ul class="chips" aria-label="关注方向">
+        {topics.map((t) => <li class="chip">{t}</li>)}
+        <li class="chip plain">以及一切与 Agent 有关的问题</li>
+      </ul>
+    </div>
+  </section>
+
+  {next && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>下一场 Talk</h2><a class="more" href="/talks/">全部 Talks</a></div>
+        <article class="card next">
+          <div class="when">{fmtDate(next.data.date)} {fmtWeekday(next.data.date)} {fmtTime(next.data.date)}（北京时间） · {epNo(next.data.no)}</div>
+          <h3><a href={`/talks/${next.id}/`}>{next.data.title}</a></h3>
+          <div class="who">{next.data.speaker}{next.data.affiliation && <span class="mute"> · {next.data.affiliation}</span>}</div>
+          <p class="sum">{next.data.summary}</p>
+          <div class="btns">
+            {next.data.register && <a class="btn dark" href={next.data.register}>报名参加</a>}
+            <a class="btn" href={`/talks/${next.id}/`}>查看详情</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>往期 Talks</h2><a class="more" href="/talks/">全部 Talks</a></div>
+        <TalkList talks={recent} />
+      </div>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>最新文章</h2><a class="more" href="/blog/">全部文章</a></div>
+        <PostList posts={posts} />
+      </div>
+    </section>
+  )}
+
+  {all.length === 0 && posts.length === 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>我们做什么</h2></div>
+        <div class="grid-2">
+          <div class="card what">
+            <h3>Talks<small>学术报告</small></h3>
+            <p>定期邀请研究者与工程师，分享他们在 Agent 方向的最新工作。</p>
+          </div>
+          <div class="card what">
+            <h3>Blog<small>观点平台</small></h3>
+            <p>一个开放的平台，分享大家对 Agent 的观点。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head"><h2>为什么叫知行</h2></div>
+      <div class="card name">
+        <div class="ch">知行合一</div>
+        <p>学术研究与工程落地并重。</p>
+      </div>
+    </div>
+  </section>
+
+  {channels.length > 0 && (
+    <section class="section" id="join">
+      <div class="wrap">
+        <div class="section-head"><h2>参与</h2></div>
+        <p class="note" style="margin:0 0 1.2rem">欢迎推荐讲者、投稿文章，或加入组织团队。</p>
+        <div class="btns">
+          {channels.map((c, i) => <a class:list={['btn', { dark: i === 0 }]} href={c.href}>{c.name}</a>)}
+        </div>
+      </div>
+    </section>
+  )}
+</Base>
