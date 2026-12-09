@@ -16,11 +16,13 @@ const { talks: T, blog: B, counterpoints: C } = sections;
 ---
 <Base>
   <section class="hero">
-    <div class="wrap">
-      <img class="hero-mark" src="/logo.svg" alt="" width="112" height="112" />
-      <h1>{site.zh}</h1>
-      <p class="en">{site.en}</p>
-      <p class="lede">一个关注 AI Agent 的开放学术社区。<br />以「{T.zh}」讲论文，以「{B.zh}」写观点，以「{C.zh}」让不同路线当面讨论。</p>
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{site.zh}</h1>
+        <p class="en">{site.en}</p>
+        <p class="lede">一个关注 AI Agent 的开放学术社区。<br />以「{T.zh}」讲论文，以「{B.zh}」写观点，以「{C.zh}」让不同路线当面讨论。</p>
+      </div>
+      <img class="hero-mark" src="/logo-light.svg" alt="" width="220" height="220" />
       <ul class="chips" aria-label="关注方向">
         {topics.map((t) => <li class="chip">{t}</li>)}
         <li class="chip plain">以及一切与 Agent 有关的问题</li>
@@ -33,7 +35,7 @@ const { talks: T, blog: B, counterpoints: C } = sections;
       <div class="wrap">
         <div class="section-head"><h2>下一场{T.zh}</h2><a class="more" href={T.href}>全部{T.zh}</a></div>
         <article class="card next">
-          <div class="when">{fmtDate(next.data.date)} {fmtWeekday(next.data.date)} {fmtTime(next.data.date)}（GMT+8） · {epNo(next.data.no)}</div>
+          <div class="when">{fmtDate(next.data.date)} {fmtWeekday(next.data.date)} {fmtTime(next.data.date)} GMT+8 · {epNo(next.data.no)}</div>
           <h3><a href={`/talks/${next.id}/`}>{next.data.title}</a></h3>
           <div class="who">{next.data.speaker}{next.data.affiliation && <span class="mute"> · {next.data.affiliation}</span>}</div>
           <p class="sum">{next.data.summary}</p>

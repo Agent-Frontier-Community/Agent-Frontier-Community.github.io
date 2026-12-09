@@ -46,9 +46,10 @@ export const channels = [
 
 const TZ = 'Asia/Shanghai';
 
+// 日期写成 2026-12-18，配合等宽字体显示。
 export function fmtDate(d: Date) {
-  return new Intl.DateTimeFormat('zh-CN', {
-    timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric',
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit',
   }).format(d);
 }
 
@@ -59,7 +60,7 @@ export function fmtTime(d: Date) {
 }
 
 export function fmtWeekday(d: Date) {
-  return new Intl.DateTimeFormat('zh-CN', { timeZone: TZ, weekday: 'long' }).format(d);
+  return new Intl.DateTimeFormat('zh-CN', { timeZone: TZ, weekday: 'short' }).format(d);
 }
 
-export const epNo = (n: number) => `第 ${n} 期`;
+export const epNo = (n: number) => `EP.${String(n).padStart(2, '0')}`;

@@ -9,7 +9,7 @@ const { items } = Astro.props;
   {items.map((c) => (
     <li>
       <a href={`/counterpoints/${c.id}/`}>
-        <div class="d">{fmtDate(c.data.date)}<br />{epNo(c.data.no)}</div>
+        <div class="d">{fmtDate(c.data.date)}<span>{epNo(c.data.no)}</span></div>
         <div>
           <div class="t">{c.data.title}</div>
           <div class="s">{c.data.sides.map((s) => s.people.join('、')).filter(Boolean).join(' × ')}</div>

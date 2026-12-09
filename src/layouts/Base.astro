@@ -1,9 +1,9 @@
 ---
-import '@fontsource/noto-serif-sc/chinese-simplified-500.css';
-import '@fontsource/newsreader/latin-500.css';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
+import '@fontsource/geist-mono/latin-400.css';
+import '@fontsource/geist-mono/latin-500.css';
 import '../styles/global.css';
 import { site, channels, sections } from '../site';
 import { getPosts } from '../lib';
@@ -32,13 +32,13 @@ const nav = [sections.talks, sections.blog, sections.counterpoints].map((s) => (
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="theme-color" content="#0b0d12" />
   </head>
   <body>
     <header class="top">
       <div class="wrap">
         <a class="brand" href="/" aria-label={`${site.title} 首页`}>
-          <img class="brand-mark" src="/logo.svg" alt="" width="30" height="30" />
+          <img class="brand-mark" src="/logo-light.svg" alt="" width="30" height="30" />
           <span>{site.zh}</span>
           <span>{site.en}</span>
         </a>

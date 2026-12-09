@@ -9,7 +9,7 @@ const { talks } = Astro.props;
   {talks.map((t) => (
     <li>
       <a href={`/talks/${t.id}/`}>
-        <div class="d">{fmtDate(t.data.date)}<br />{epNo(t.data.no)}</div>
+        <div class="d">{fmtDate(t.data.date)}<span>{epNo(t.data.no)}</span></div>
         <div>
           <div class="t">{t.data.title}</div>
           <div class="s">{t.data.speaker}{t.data.affiliation && ` · ${t.data.affiliation}`}</div>
