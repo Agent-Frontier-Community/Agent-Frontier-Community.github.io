@@ -37,6 +37,7 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
 }
@@ -52,8 +53,8 @@ a { color: inherit; text-decoration: none; }
 
 /* 页头（深色） */
 .top { background: var(--space); color: var(--on-space); border-bottom: 1px solid var(--on-space-line); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 1.1rem; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; }
+.brand { flex: none; display: flex; align-items: center; gap: 0.65rem; font-weight: 600; font-size: 1.1rem; }
 .brand-mark { width: 30px; height: 30px; flex: none; display: block; }
 .brand span:last-child { font-family: var(--mono); font-weight: 400; font-size: 0.86rem; color: var(--on-space-mute); }
 .nav { display: flex; gap: 0.25rem; }
@@ -157,7 +158,7 @@ a.card:hover { border-color: var(--ink); }
 
 /* 下一场 Talk */
 .next { padding: clamp(1.4rem, 4vw, 2.2rem); }
-.next .when { font-family: var(--mono); color: var(--accent); font-weight: 500; font-size: 0.88rem; }
+.next .when { display: flex; flex-wrap: wrap; gap: 0 1.2em; font-family: var(--mono); color: var(--accent); font-weight: 500; font-size: 0.88rem; }
 .next h3 { font-weight: 600; font-size: clamp(1.35rem, 3.2vw, 1.75rem); line-height: 1.4; margin: 0.5rem 0 0.6rem; }
 .next h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .next .who { font-weight: 500; }
@@ -193,7 +194,7 @@ a.card:hover { border-color: var(--ink); }
 .article-head .lede { color: var(--mute); font-size: 1.06rem; margin: 0; max-width: 42em; }
 .facts { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; margin: 1.3rem 0 0; padding: 0; font-size: 0.95rem; }
 .facts div { display: flex; gap: 0.5rem; }
-.facts dt { color: var(--faint); }
+.facts dt { flex: none; white-space: nowrap; color: var(--faint); }
 .facts dd { margin: 0; }
 .facts a { border-bottom: 1px solid var(--line); }
 .article-head .btns, .article-head .chips { margin-top: 1.4rem; }
@@ -219,6 +220,9 @@ a.card:hover { border-color: var(--ink); }
 .prose pre { background: var(--card) !important; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; overflow-x: auto; font-size: 0.87rem; line-height: 1.7; margin: 0 0 1.4em; }
 .prose pre code { background: none; padding: 0; }
 .prose img { max-width: 100%; height: auto; border-radius: var(--radius); }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.93rem; line-height: 1.6; margin: 0 0 1.4em; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 0.45rem 0.8rem; text-align: left; white-space: nowrap; }
+.prose th { font-weight: 600; background: rgba(12, 14, 19, 0.04); }
 .prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
 
 /* 页脚 */
@@ -233,17 +237,24 @@ a.card:hover { border-color: var(--ink); }
 .page-head .about-link { display: inline-block; margin-top: 0.9rem; }
 .what .about-link { display: inline-block; margin-top: 0.8rem; }
 
-/* 窄屏导航：栏目名不换行，品牌只留中文名 */
-.nav a, .brand span { white-space: nowrap; }
-@media (max-width: 560px) {
-  .brand span:last-child { display: none; }
-  .nav a { padding: 0.35rem 0.55rem; }
-}
-
 /* 导航栏目：中文名后跟英文名 */
+.nav a, .brand span { white-space: nowrap; }
 .nav a .en { margin-left: 0.4em; font-family: var(--mono); font-size: 0.76em; color: var(--on-space-mute); opacity: 0.75; }
 .nav a[aria-current='page'] .en { opacity: 1; }
-@media (max-width: 560px) {
-  .nav a:has(.en) { display: flex; flex-direction: column; align-items: center; line-height: 1.2; padding: 0.25rem 0.45rem; }
+
+/* 页头随宽度收紧：先去掉品牌英文名，再把栏目的英文名叠到中文名下面，最后缩小间距 */
+@media (max-width: 860px) {
+  .brand span:last-child { display: none; }
+}
+@media (max-width: 680px) {
+  .nav a { padding: 0.25rem 0.5rem; }
+  .nav a:has(.en) { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
   .nav a .en { margin: 0.1em 0 0; font-size: 0.66em; }
+}
+@media (max-width: 400px) {
+  .top .wrap { gap: 0.4rem; }
+  .brand { gap: 0.45rem; font-size: 1rem; }
+  .brand-mark { width: 26px; height: 26px; }
+  .nav { gap: 0; }
+  .nav a { padding: 0.25rem 0.32rem; font-size: 0.86rem; }
 }
