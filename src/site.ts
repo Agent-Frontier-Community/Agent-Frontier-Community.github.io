@@ -13,7 +13,7 @@ export const site = {
 export const sections = {
   talks: {
     zh: '说文', en: 'Talks', href: '/talks/', tag: '论文报告',
-    desc: '定期邀请研究员，讲一讲他们在 Agent 方向的最新工作。',
+    desc: '每周请一位朋友，来讲讲他们在 Agent 方向的新工作。不论身份，有好工作就来讲。',
   },
   blog: {
     zh: '笔谈', en: 'Blog', href: '/blog/', tag: '观点文章',
