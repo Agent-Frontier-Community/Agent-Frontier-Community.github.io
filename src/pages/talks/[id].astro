@@ -34,7 +34,7 @@ const links = [
             {d.affiliation && `，${d.affiliation}`}
           </dd>
         </div>
-        <div><dt>时间</dt><dd>{fmtDate(d.date)} {fmtWeekday(d.date)} {fmtTime(d.date)}（北京时间）</dd></div>
+        <div><dt>时间</dt><dd>{fmtDate(d.date)} {fmtWeekday(d.date)} {fmtTime(d.date)}（GMT+8）</dd></div>
         {d.host && <div><dt>主持</dt><dd>{d.host}</dd></div>}
         <div><dt>期数</dt><dd>{epNo(d.no)}</dd></div>
       </dl>
