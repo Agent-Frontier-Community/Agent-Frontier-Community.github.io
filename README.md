@@ -20,6 +20,7 @@ npm run dev
 | Talk 结束后补回放 | 在该期文件头部填 `video` / `slides` / `paper` 链接 |
 | 发一篇笔谈（Blog） | 复制 `src/content/blog/_template.md` 并改名，文件名即 URL |
 | 新增一期争鸣（Counterpoints） | 复制 `src/content/counterpoints/_template.md` 并改名 |
+| 说文的时间、参与方式说明 | `src/pages/talks/about.astro`（页面地址 `/talks/about/`） |
 | 栏目的名称与介绍 | `src/site.ts` 里的 `sections` |
 | 关注方向、社区入口 | `src/site.ts` |
 | 颜色、字体 | `src/styles/global.css` 顶部的变量 |

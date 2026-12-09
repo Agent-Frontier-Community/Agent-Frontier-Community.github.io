@@ -82,6 +82,7 @@ const { talks: T, blog: B, counterpoints: C } = sections;
             <div class="card what">
               <h3>{s.zh}<small>{s.en} · {s.tag}</small></h3>
               <p>{s.desc}</p>
+              {s === T && <a class="more about-link" href={`${T.href}about/`}>了解{T.zh}</a>}
             </div>
           ))}
         </div>

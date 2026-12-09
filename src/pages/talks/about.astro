@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sections, channels } from '../../site';
+
+const S = sections.talks;
+---
+<Base title={`关于${S.zh}`} description={`知行 · AgentFrontier 的「${S.zh}」：时间、参与方式，以及如何成为讲者。`}>
+  <div class="wrap">
+    <header class="article-head">
+      <a class="back" href={S.href}>← {S.zh}</a>
+      <h1>关于{S.zh}</h1>
+      <p class="lede">
+        「{S.zh}」是知行 · AgentFrontier 的论文报告栏目。我们每周邀请一位研究员，讲一讲他们在 Agent 方向的最新工作。免费，对所有人开放。
+      </p>
+      <dl class="facts">
+        <div><dt>时间</dt><dd>每周三 20:00（北京时间）</dd></div>
+        <div><dt>互动</dt><dd>腾讯会议</dd></div>
+        <div><dt>直播</dt><dd>B站 · 视频号 · 抖音</dd></div>
+      </dl>
+    </header>
+
+    <article class="prose">
+      <h2>时间</h2>
+      <p>
+        每周三晚 20:00（北京时间）。如果某一期时间有调整，我们会在当期预告里提前通知。
+      </p>
+
+      <h2>怎么参加</h2>
+      <h3>想和讲者交流：进腾讯会议</h3>
+      <p>
+        报告和问答都在腾讯会议里进行。你可以在聊天框里打字提问，也可以举手开麦，直接和讲者讨论；主持人会整理问题、把控节奏。
+        每期的会议号随预告发布，也会写在本站对应那一期的页面上。
+      </p>
+      <h3>只想听报告：看直播</h3>
+      <p>
+        每期同步在 B站、视频号和抖音公开直播。直播间以收看为主，想提问的话请进腾讯会议，或者提前提交问题。
+      </p>
+      <h3>来不了现场：会前提交问题</h3>
+      <p>
+        我们会在会前收集问题，无法实时参加的同学可以提前提交，由主持人在问答环节代为请教讲者。提交方式随每期预告发布。
+      </p>
+
+      <h2>成为讲者</h2>
+      <p>
+        「{S.zh}」欢迎已经发表的论文，也同样欢迎还在进行中的工作：阶段性的结果、尚未解决的开放问题、还不成熟的想法，都值得拿出来讨论。
+        如果报告里有不便公开直播的内容，可以提前和我们沟通。
+      </p>
+      <ul>
+        <li><strong>自荐</strong>：想来讲讲自己的工作，直接联系我们。</li>
+        <li><strong>推荐</strong>：有想听的讲者或论文，在社群里告诉我们。我们会从社群的推荐中，挑选关注度高、讨论热烈的工作，邀请作者来做报告。</li>
+      </ul>
+
+      <h2>我们希望{S.zh}是什么样的</h2>
+      <p>
+        不是单向的内容播放，而是真正的学术讨论：讲者愿意分享没想清楚的问题，听众愿意追问，每一次报告都留下一点新的东西。
+        有疑问或建议，欢迎在社群里告诉我们。
+      </p>
+    </article>
+
+    <div class="btns about-foot">
+      <a class="btn dark" href={S.href}>查看全部{S.zh}</a>
+      {channels.map((c) => <a class="btn" href={c.href}>{c.name}</a>)}
+    </div>
+  </div>
+</Base>

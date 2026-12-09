@@ -184,3 +184,9 @@ a.card:hover { border-color: rgba(27, 26, 23, 0.4); box-shadow: 0 6px 20px rgba(
 .foot .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
 .foot nav { display: flex; gap: 1.2rem; }
 .foot a:hover { color: var(--ink); }
+
+/* 关于说文 */
+.prose:has(+ .about-foot) { padding-bottom: 1rem; }
+.about-foot { padding-bottom: clamp(3rem, 8vw, 5rem); }
+.page-head .about-link { display: inline-block; margin-top: 0.9rem; }
+.what .about-link { display: inline-block; margin-top: 0.8rem; }

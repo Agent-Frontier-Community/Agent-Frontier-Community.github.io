@@ -13,6 +13,7 @@ const { all, upcoming, past } = await getTalks();
     <header class="page-head">
       <h1>{S.zh}<small>{S.en}</small></h1>
       <p>{S.desc}</p>
+      <a class="more about-link" href={`${S.href}about/`}>关于{S.zh}：时间、参与方式、如何成为讲者</a>
     </header>
     <div class="page-body">
       {all.length === 0 && <p class="card empty">首期{S.zh}正在筹备中。</p>}
