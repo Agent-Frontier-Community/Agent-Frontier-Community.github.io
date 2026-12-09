@@ -190,3 +190,18 @@ a.card:hover { border-color: rgba(27, 26, 23, 0.4); box-shadow: 0 6px 20px rgba(
 .about-foot { padding-bottom: clamp(3rem, 8vw, 5rem); }
 .page-head .about-link { display: inline-block; margin-top: 0.9rem; }
 .what .about-link { display: inline-block; margin-top: 0.8rem; }
+
+/* 窄屏导航：栏目名不换行，品牌只留中文名 */
+.nav a, .brand span { white-space: nowrap; }
+@media (max-width: 560px) {
+  .brand span:last-child { display: none; }
+  .nav a { padding: 0.35rem 0.55rem; }
+}
+
+/* 导航栏目：中文名后跟英文名 */
+.nav a .en { margin-left: 0.35em; font-size: 0.82em; color: var(--faint); }
+.nav a[aria-current='page'] .en { color: var(--mute); }
+@media (max-width: 560px) {
+  .nav a:has(.en) { display: flex; flex-direction: column; align-items: center; line-height: 1.2; padding: 0.25rem 0.45rem; }
+  .nav a .en { margin: 0.1em 0 0; font-size: 0.68em; }
+}

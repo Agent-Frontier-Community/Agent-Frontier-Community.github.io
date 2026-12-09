@@ -6,7 +6,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
 import '../styles/global.css';
 import { site, channels, sections } from '../site';
-import { getTalks, getPosts, getCounterpoints } from '../lib';
+import { getPosts } from '../lib';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
@@ -14,15 +14,9 @@ const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · AI Age
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 
-// 导航只列出已经有内容的栏目。
-const hasTalks = (await getTalks()).all.length > 0;
+// 导航始终列出三个栏目，作为快速入口；还没有内容的栏目页会显示“筹备中”。
 const hasPosts = (await getPosts()).length > 0;
-const hasCounterpoints = (await getCounterpoints()).all.length > 0;
-const nav = [
-  hasTalks && { href: sections.talks.href, label: sections.talks.zh },
-  hasPosts && { href: sections.blog.href, label: sections.blog.zh },
-  hasCounterpoints && { href: sections.counterpoints.href, label: sections.counterpoints.zh },
-].filter(Boolean) as { href: string; label: string }[];
+const nav = [sections.talks, sections.blog, sections.counterpoints].map((s) => ({ href: s.href, label: s.zh, en: s.en }));
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -50,7 +44,7 @@ const nav = [
         </a>
         <nav class="nav" aria-label="主导航">
           {nav.map((n) => (
-            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}<span class="en">{n.en}</span></a>
           ))}
           {channels.filter((c) => c.name === 'GitHub').map((c) => <a href={c.href}>GitHub</a>)}
         </nav>
