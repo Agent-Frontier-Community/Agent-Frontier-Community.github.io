@@ -9,11 +9,13 @@ const S = sections.blog;
 const posts = await getPosts();
 ---
 <Base title={`${S.zh} · ${S.en}`} description={`知行 · AgentFrontier 的「${S.zh}」：一个分享 Agent 观点的开放平台。`}>
-  <div class="wrap">
-    <header class="page-head">
+  <header class="page-head band">
+    <div class="wrap">
       <h1>{S.zh}<small>{S.en}</small></h1>
       <p>{S.desc}</p>
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
     <div class="page-body">
       {posts.length === 0 ? <p class="card empty">第一篇{S.zh}正在准备中。</p> : <PostList posts={posts} />}
     </div>

@@ -21,8 +21,8 @@ const links = [
 ].filter(Boolean) as { label: string; href: string }[];
 ---
 <Base title={d.title} description={d.summary}>
-  <div class="wrap">
-    <header class="article-head">
+  <header class="article-head band">
+    <div class="wrap">
       <a class="back" href={sections.talks.href}>← {sections.talks.zh}</a>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
@@ -44,7 +44,9 @@ const links = [
           {links.map((l, i) => <a class:list={['btn', { dark: i === 0 }]} href={l.href}>{l.label}</a>)}
         </div>
       )}
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
     <article class="prose"><Content /></article>
   </div>
 </Base>

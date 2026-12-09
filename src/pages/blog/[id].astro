@@ -14,8 +14,8 @@ const d = post.data;
 const { Content } = await render(post);
 ---
 <Base title={d.title} description={d.description}>
-  <div class="wrap">
-    <header class="article-head">
+  <header class="article-head band">
+    <div class="wrap">
       <a class="back" href={sections.blog.href}>← {sections.blog.zh}</a>
       <h1>{d.title}</h1>
       <p class="lede">{d.description}</p>
@@ -24,7 +24,9 @@ const { Content } = await render(post);
         <div><dt>日期</dt><dd>{fmtDate(d.date)}</dd></div>
       </dl>
       {d.tags.length > 0 && <ul class="chips">{d.tags.map((t) => <li class="chip sm">{t}</li>)}</ul>}
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
     <article class="prose"><Content /></article>
   </div>
 </Base>

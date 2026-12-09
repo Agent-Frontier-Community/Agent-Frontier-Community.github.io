@@ -5,8 +5,8 @@ import { sections, channels } from '../../site';
 const S = sections.talks;
 ---
 <Base title={`关于${S.zh}`} description={`知行 · AgentFrontier 的「${S.zh}」：时间、参与方式，以及如何成为讲者。`}>
-  <div class="wrap">
-    <header class="article-head">
+  <header class="article-head band">
+    <div class="wrap">
       <a class="back" href={S.href}>← {S.zh}</a>
       <h1>关于{S.zh}</h1>
       <p class="lede">
@@ -17,8 +17,9 @@ const S = sections.talks;
         <div><dt>互动</dt><dd>腾讯会议</dd></div>
         <div><dt>直播</dt><dd>B站 · 视频号 · 抖音</dd></div>
       </dl>
-    </header>
-
+    </div>
+  </header>
+  <div class="wrap">
     <article class="prose">
       <h2>时间</h2>
       <p>

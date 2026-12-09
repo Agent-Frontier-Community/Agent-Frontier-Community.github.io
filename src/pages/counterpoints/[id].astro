@@ -19,8 +19,8 @@ const links = [
 ].filter(Boolean) as { label: string; href: string }[];
 ---
 <Base title={d.title} description={d.summary}>
-  <div class="wrap">
-    <header class="article-head">
+  <header class="article-head band">
+    <div class="wrap">
       <a class="back" href={sections.counterpoints.href}>← {sections.counterpoints.zh}</a>
       <h1>{d.title}</h1>
       <p class="lede">{d.summary}</p>
@@ -30,21 +30,23 @@ const links = [
         <div><dt>期数</dt><dd>{epNo(d.no)}</dd></div>
       </dl>
       {d.topics.length > 0 && <ul class="chips">{d.topics.map((t) => <li class="chip sm">{t}</li>)}</ul>}
-      <ol class="sides" aria-label="各方立场">
-        {d.sides.map((s, i) => (
-          <li class="card side">
-            <div class="k">观点 {String.fromCharCode(65 + i)}</div>
-            <div class="stance">{s.stance}</div>
-            {s.people.length > 0 && <div class="ppl">{s.people.join('、')}</div>}
-          </li>
-        ))}
-      </ol>
       {links.length > 0 && (
         <div class="btns">
           {links.map((l, i) => <a class:list={['btn', { dark: i === 0 }]} href={l.href}>{l.label}</a>)}
         </div>
       )}
-    </header>
+    </div>
+  </header>
+  <div class="wrap">
+    <ol class="sides" aria-label="各方立场">
+      {d.sides.map((s, i) => (
+        <li class="card side">
+          <div class="k">观点 {String.fromCharCode(65 + i)}</div>
+          <div class="stance">{s.stance}</div>
+          {s.people.length > 0 && <div class="ppl">{s.people.join('、')}</div>}
+        </li>
+      ))}
+    </ol>
     <article class="prose"><Content /></article>
   </div>
 </Base>
