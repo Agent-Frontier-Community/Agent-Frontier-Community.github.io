@@ -26,7 +26,8 @@ const nav = [sections.talks, sections.blog, sections.counterpoints].map((s) => (
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 换图标时把 v 加一，否则浏览器会一直用缓存里的旧图标 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     {hasPosts && <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
