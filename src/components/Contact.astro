@@ -1,0 +1,22 @@
+---
+import { contacts } from '../site';
+
+// 过期的码在构建时自动隐藏；部署工作流每天重建一次。
+const now = Date.now();
+const items = contacts.filter((c) => !c.expires || +new Date(c.expires) > now);
+---
+<ul class="qrs">
+  {items.map((c) => {
+    const Tag = c.href ? 'a' : 'div';
+    return (
+      <li>
+        <Tag class="qr" href={c.href} style={`--brand: ${c.color}`}>
+          <strong><img src={`/brands/${c.logo}`} alt="" width="24" height="24" />{c.name}</strong>
+          <img class="code" src={`/qr/${c.qr}.png`} alt={`${c.name}二维码`} width="784" height="784" loading="lazy" />
+          <span>{c.hint}</span>
+          {c.note && <span class="exp">{c.note}</span>}
+        </Tag>
+      </li>
+    );
+  })}
+</ul>

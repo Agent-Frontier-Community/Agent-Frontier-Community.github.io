@@ -31,6 +31,7 @@ const blog = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     authors: z.array(z.string()).default([]),
+    kind: z.enum(['观点', '解读', '访谈', '公告']).default('观点'),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

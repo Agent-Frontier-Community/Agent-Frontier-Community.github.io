@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import CounterpointList from '../../components/CounterpointList.astro';
 import { getCounterpoints } from '../../lib';
-import { sections } from '../../site';
+import { sections, debateTopics } from '../../site';
 
 const S = sections.counterpoints;
 const { all, upcoming, past } = await getCounterpoints();
@@ -16,7 +16,13 @@ const { all, upcoming, past } = await getCounterpoints();
   </header>
   <div class="wrap">
     <div class="page-body">
-      {all.length === 0 && <p class="card empty">首期{S.zh}正在筹备中。</p>}
+      {all.length === 0 && (
+        <p class="card empty">首期{S.zh}正在筹备中。</p>
+        <h2>想讨论的议题</h2>
+        <ul class="card topics">
+          {debateTopics.map((t) => <li>{t}</li>)}
+        </ul>
+      )}
       {upcoming.length > 0 && (
         <h2>即将开始</h2>
         <CounterpointList items={upcoming} />

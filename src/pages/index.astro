@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import TalkList from '../components/TalkList.astro';
 import PostList from '../components/PostList.astro';
 import CounterpointList from '../components/CounterpointList.astro';
-import { site, sections, topics, channels, fmtDate, fmtTime, fmtWeekday, epNo } from '../site';
+import Contact from '../components/Contact.astro';
+import { site, sections, offers, joins, launchPost, topics, fmtDate, fmtTime, fmtWeekday, epNo } from '../site';
 import { getTalks, getPosts, getCounterpoints } from '../lib';
 
-const { all, upcoming, past } = await getTalks();
+const { upcoming, past } = await getTalks();
 const next = upcoming[0];
 const recent = past.slice(0, 4);
 const posts = (await getPosts()).slice(0, 4);
@@ -20,7 +21,11 @@ const { talks: T, blog: B, counterpoints: C } = sections;
       <div>
         <h1>{site.zh}</h1>
         <p class="en">{site.en}</p>
-        <p class="lede">一个关注 AI Agent 的开放学术社区。<br />以「{T.zh}」讲论文，以「{B.zh}」写观点，以「{C.zh}」让不同路线当面讨论。</p>
+        <p class="lede">一个专注智能体（AI Agent）前沿研究与实践的开放社区。<br />共探智能体前沿，连接学术研究与产业实践。</p>
+        <div class="btns">
+          {launchPost && <a class="btn dark" href={launchPost}>阅读成立公告</a>}
+          <a class="btn" href="#join">加入我们</a>
+        </div>
       </div>
       <img class="hero-mark" src="/logo-light.svg" alt="" width="220" height="220" />
       <ul class="chips" aria-label="关注方向">
@@ -75,42 +80,51 @@ const { talks: T, blog: B, counterpoints: C } = sections;
     </section>
   )}
 
-  {all.length === 0 && posts.length === 0 && debates.length === 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head"><h2>我们做什么</h2></div>
-        <div class="grid-3">
-          {[T, B, C].map((s) => (
-            <div class="card what">
-              <h3>{s.zh}<small>{s.en} · {s.tag}</small></h3>
-              <p>{s.desc}</p>
-              {s === T && <a class="more about-link" href={`${T.href}about/`}>了解{T.zh}</a>}
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <section class="section" id="about">
     <div class="wrap">
-      <div class="section-head"><h2>为什么叫知行</h2></div>
+      <div class="section-head"><h2>我们是谁</h2></div>
       <div class="card name">
         <div class="ch">知行合一</div>
-        <p>学术研究与工程落地并重。</p>
+        <div>
+          <p>学术研究与工程落地并重。</p>
+          <p>我们连接来自高校、科研院所、企业及开源社区的研究者、开发者、创业者和技术爱好者，关注智能体的基础理论、关键技术、系统架构与产业应用。</p>
+        </div>
       </div>
     </div>
   </section>
 
-  {channels.length > 0 && (
-    <section class="section" id="join">
-      <div class="wrap">
-        <div class="section-head"><h2>参与</h2></div>
-        <p class="note" style="margin:0 0 1.2rem">欢迎推荐讲者、投稿文章、提出想看的争鸣议题，或加入组织团队。</p>
-        <div class="btns">
-          {channels.map((c, i) => <a class:list={['btn', { dark: i === 0 }]} href={c.href}>{c.name}</a>)}
-        </div>
-      </div>
-    </section>
-  )}
+  <section class="section" id="offers">
+    <div class="wrap">
+      <div class="section-head"><h2>社区提供什么</h2></div>
+      <ul class="card offers">
+        {offers.map((o) => {
+          const s = o.section && sections[o.section];
+          return (
+            <li>
+              <h3>{o.title}</h3>
+              <p>{o.desc}</p>
+              {s && <a class="more" href={s.href}>{s.zh}<span class="en">{s.en}</span></a>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="section-head"><h2>加入我们</h2></div>
+      <p class="note join-lede">无论你是学者、学生、工程师还是创业者，都欢迎你的加入。</p>
+      <dl class="joins">
+        {joins.map((j) => <div><dt>{j.title}</dt><dd>{j.desc}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section-head"><h2>联系我们</h2></div>
+      <Contact />
+    </div>
+  </section>
 </Base>

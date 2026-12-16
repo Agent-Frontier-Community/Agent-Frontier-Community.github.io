@@ -10,7 +10,7 @@ import { getPosts } from '../lib';
 
 interface Props { title?: string; description?: string }
 const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · AI Agent 学术社区`;
+const fullTitle = title ? `${title} · ${site.title}` : `${site.title} · 智能体前沿研究与实践社区`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 
@@ -60,6 +60,7 @@ const nav = [sections.talks, sections.blog, sections.counterpoints].map((s) => (
       <div class="wrap">
         <span>© {new Date().getFullYear()} {site.zh} · {site.en}</span>
         <nav aria-label="社区链接">
+          <a href="/#contact">联系我们</a>
           {channels.map((c) => <a href={c.href}>{c.name}</a>)}
           {hasPosts && <a href="/rss.xml">RSS</a>}
         </nav>
