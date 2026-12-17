@@ -90,7 +90,7 @@ export const channels = [
   { name: '邮件联系', href: '' }, // 形如 mailto:xxx@xxx
 ].filter((c) => c.href);
 
-// 联系方式里的二维码，图片由 scripts/make-qr.py 生成到 public/qr/。
+// 联系方式里的二维码，图片由 scripts/qr-cards/ 生成到 public/qr/。
 // logo 在 public/brands/；color 是品牌色，用于卡片边框。
 // href：手机上点一下可以直接打开的填；expires：过了这个时间，这个码自动从网站上消失。
 export const contacts: {
@@ -104,8 +104,7 @@ export const contacts: {
     href: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=9d0p2a2a-4974-4682-92b2-d114f30f3331&qr_code=true',
   },
   {
-    name: '微信群', logo: 'wechat.svg', color: '#07c160', qr: 'wechat-group', hint: '微信扫码入群',
-    note: '12 月 23 日前有效', expires: '2026-12-23T00:00:00+08:00',
+    name: '微信群', logo: 'wechat.svg', color: '#07c160', qr: 'wechat-group', hint: '微信扫码加好友入群',
   },
 ];
 

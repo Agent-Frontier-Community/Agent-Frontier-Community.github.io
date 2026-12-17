@@ -1,0 +1,30 @@
+{
+  "community": "知行 · AgentFrontier",
+  "channels": [
+    {
+      "id": "wechat-mp", "name": "公众号", "hint": "微信扫码关注",
+      "logo": "wechat.svg", "brand": "#07c160", "ink": "#0a7f45",
+      "url": "http://weixin.qq.com/r/mp/USDl-SPEyH63rWee93VD"
+    },
+    {
+      "id": "xiaohongshu", "name": "小红书", "hint": "小红书扫码关注",
+      "logo": "xiaohongshu.png", "brand": "#ff2442", "ink": "#d81e3a",
+      "url": "http://xhslink.com/m/61pZVu3QgPP"
+    },
+    {
+      "id": "bilibili", "name": "B站", "hint": "B站扫码关注",
+      "logo": "bilibili.svg", "brand": "#fb7299", "ink": "#cf3a6e",
+      "url": "https://b23.tv/4cpyc3Y"
+    },
+    {
+      "id": "feishu-group", "name": "飞书群", "hint": "飞书扫码入群",
+      "logo": "feishu.svg", "brand": "#3370ff", "ink": "#2456d6",
+      "url": "https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=9d0p2a2a-4974-4682-92b2-d114f30f3331&qr_code=true"
+    },
+    {
+      "id": "wechat-group", "name": "微信群", "hint": "微信扫码加好友入群",
+      "logo": "wechat.svg", "brand": "#07c160", "ink": "#0a7f45",
+      "url": "https://u.wechat.com/MHZO2foI04p_3iAKbJqhjEQ?s=2"
+    }
+  ]
+}

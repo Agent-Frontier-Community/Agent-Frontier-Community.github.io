@@ -24,7 +24,7 @@ npm run dev
 | 栏目的名称与介绍 | `src/site.ts` 里的 `sections` |
 | 关注方向、社区入口 | `src/site.ts` |
 | 首页“社区提供什么”“加入我们”的文字 | `src/site.ts` 里的 `offers` 和 `joins` |
-| 联系方式里的二维码 | `scripts/make-qr.py` 生成图片，`src/site.ts` 里的 `contacts` 管文字和有效期 |
+| 联系方式里的二维码 | 链接在 `scripts/qr-cards/channels.json`，页面上的文字和有效期在 `src/site.ts` 的 `contacts` |
 | 首屏的成立公告按钮 | `src/site.ts` 里的 `launchPost`，留空即不显示 |
 | 颜色、字体 | `src/styles/global.css` 顶部的变量 |
 
@@ -35,7 +35,8 @@ npm run dev
 - 导航栏始终显示三个栏目；某个栏目还没有内容时，栏目页显示“正在筹备中”。
 - 首页的“下一场说文 / 往期说文 / 最新笔谈 / 争鸣”有内容才出现；“我们是谁 / 社区提供什么 / 加入我们”始终显示。
 - `src/site.ts` 里的社区入口只有填了链接的才会显示。
-- 微信群码每 7 天过期，过期后会自动从网站上消失。换新码：把新链接填进 `scripts/make-qr.py` 并运行，再改 `src/site.ts` 里 `contacts` 的 `note` 和 `expires`。
+- 换二维码：把新链接填进 `scripts/qr-cards/channels.json`，运行 `python3 scripts/qr-cards/make.py --qr-out public/qr --cards-out brand/qr-cards`，会同时更新网站用的二维码和 `brand/qr-cards/` 里的卡片图片。
+- 有有效期的码（如微信群码）在 `contacts` 里填上 `note` 和 `expires`，过期后会自动从网站上消失。
 - 说文和争鸣属于“即将开始”还是“往期”由 `date` 自动判断。
 
 ## 部署
