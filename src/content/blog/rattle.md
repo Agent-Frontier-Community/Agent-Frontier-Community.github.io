@@ -126,6 +126,6 @@ Rattle 是这个方向上的一次探索，但作为研究预览，离真正可�
 
 ---
 
-欢迎加入社群讨论：[知行Agent Frontier｜一个专注智能体前沿研究与实践的社区](/blog/launch/)
-
 本文首发于知行 AgentFrontier 微信公众号：[原文链接](https://mp.weixin.qq.com/s/FpFJmq4Ec4GNdyHmJelM_Q)
+
+欢迎加入社群讨论：
